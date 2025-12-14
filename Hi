@@ -1,0 +1,104 @@
+-- AJ Key System (Simple Version)
+local KeySystem = {
+    ValidKeys = {
+        "FREEFORALL123",
+        "SNTKEY2024",
+        "OPENACCESS",
+        "PUBLICKEY",
+        "CORESNAGI"
+    },
+    Validated = false
+}
+
+-- Create Key GUI
+local vu1 = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+
+local KeyWindow = vu1:CreateWindow({
+    Title = "cores hub - Key System",
+    Icon = "lock",
+    Size = UDim2.fromOffset(400, 250),
+    Theme = "SNTTheme",
+    Background = vu1:Gradient({
+        ["0"] = {Color = Color3.fromHex("#1a1a1a"), Transparency = 0},
+        ["100"] = {Color = Color3.fromHex("#000000"), Transparency = 0}
+    }, {Rotation = 150})
+})
+
+local MainSection = KeyWindow:Section({
+    Title = "ENTER KEY TO ACCESS",
+    Opened = true
+})
+
+-- Key Input
+local KeyInput = MainSection:TextBox({
+    Title = "Key",
+    Placeholder = "Enter access key...",
+    Callback = function(text) end
+})
+
+-- Buttons
+MainSection:Button({
+    Title = "Validate Key",
+    Callback = function()
+        local key = KeyInput.Value:upper():gsub("%s+", "")
+        
+        -- Check if key is valid
+        for _, validKey in pairs(KeySystem.ValidKeys) do
+            if key == validKey then
+                KeySystem.Validated = true
+                
+                vu1:Notify({
+                    Title = "✅ Access Granted",
+                    Content = "Enjoy the hub!",
+                    Duration = 3
+                })
+                
+                -- Close key window
+                task.wait(1)
+                KeyWindow:Close()
+                
+                -- Load main script
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/platformdiamond/Cores-hub/refs/heads/main/Forsakenop"))()
+                
+                return
+            end
+        end
+        
+        -- If key is invalid
+        vu1:Notify({
+            Title = "❌ Invalid Key",
+            Content = "Get a key from our Discord!",
+            Duration = 3,
+            Type = "error"
+        })
+    end
+})
+
+MainSection:Button({
+    Title = "Get Key (Discord)",
+    Callback = function()
+        setclipboard("https://discord.gg/RkhpySwNR9")
+        vu1:Notify({
+            Title = "Discord Copied",
+            Content = "Join to get a free key!",
+            Duration = 3
+        })
+    end
+})
+
+MainSection:Button({
+    Title = "Use Free Key",
+    Callback = function()
+        KeyInput:Set("FREEFORALL123")
+    end
+})
+
+MainSection:Label({
+    Title = "Note:",
+    Desc = "Join Discord for updates and keys"
+})
+
+-- Prevent access without key
+while not KeySystem.Validated do
+    task.wait()
+end
